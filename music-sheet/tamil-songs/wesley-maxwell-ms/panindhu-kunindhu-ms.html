@@ -71,7 +71,7 @@ body.export #vN .noexp{display:none}
 #vN #paper{box-shadow:none;width:100%!important}
 #vN #paper svg{width:100%!important}
 #vN #cur{display:none}
-body.night{--paper:#fff;--ink:#1b1b1b;--chord:#25324d;--lyr:#2a2a2a;--mn:#888}}</style></head><body class="export"><div id="vN">
+body.night{--paper:#fff;--ink:#1b1b1b;--chord:#25324d;--lyr:#2a2a2a;--mn:#888}}</style><\/head><body class="export"><div id="vN">
 <div id="app">
 <aside id="side">
  <div class="brand"><span>🎼 <b>Notation</b></span><button id="bTheme" title="Toggle night mode" style="padding:5px 10px;font-size:12px">☾ Night</button></div>
@@ -461,8 +461,8 @@ $('#bExp').onclick=()=>{
  const html='<!DOCTYPE html>\n<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+esc(S.title||'Score')+'</title>'
   +'<script>window.EMBED='+payload+'<\/scr'+'ipt>'
   +'<style>html,body{height:100%;margin:0}#vN{position:absolute;inset:0;overflow:hidden}</style>'
-  +'<style id="cssN">'+cssEl.textContent+'</style></head><body class="export"><div id="vN">'+PRISTINE+'</div><div id="toast"></div>'
-  +'<script id="jsN">'+jsEl.textContent+'<\/scr'+'ipt></body></html>';
+  +'<style id="cssN">'+cssEl.textContent+'</style><\/head><body class="export"><div id="vN">'+PRISTINE+'</div><div id="toast"></div>'
+  +'<script id="jsN">'+jsEl.textContent+'<\/scr'+'ipt><\/body><\/html>';
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([html],{type:'text/html'}));a.download=(S.title.replace(/[^\w\- ]+/g,'').trim()||'score')+'.html';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000);
 };
 $('#paper').onclick=ev=>{
