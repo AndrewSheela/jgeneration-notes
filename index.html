@@ -1,571 +1,342 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Keyboard Notes Library</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
-    <style>
-        body {
-            font-family: 'Inter', sans-serif;
-            background-color: #f8fafc;
-            color: #1e293b;
-        }
-        .glass {
-            background: rgba(255, 255, 255, 0.85);
-            backdrop-filter: blur(12px);
-            border: 1px solid rgba(255, 255, 255, 0.4);
-        }
-        .song-row {
-            transition: all 0.2s ease;
-        }
-        .song-row:hover {
-            background-color: #f1f5f9;
-        }
-        .filter-btn {
-            color: #0f172a; 
-            background-color: transparent;
-        }
-        .filter-btn.active {
-            background-color: #2563eb !important;
-            color: white !important;
-            border-color: #2563eb;
-            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.2);
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tamil Keyboard Notes Library | JGeneration Music Academy</title>
+<meta name="description" content="Simple keyboard notes and chords for Tamil Christian songs. Search by song, artist or album. By JGeneration Music Academy.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Tamil Keyboard Notes Library">
+<meta property="og:description" content="Simple keyboard notes and chords for Tamil Christian songs. Search by song, artist or album.">
+<meta name="twitter:card" content="summary">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--pri:#4f46e5;--pri-d:#4338ca;--ink:#0f172a;--muted:#64748b;--line:#e2e8f0;--bg:#f1f5f9;--card:#fff}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{font-family:'Inter',system-ui,sans-serif;background:var(--bg);color:var(--ink);margin:0}
+button,input,select{font:inherit;color:inherit}
+a{color:inherit;text-decoration:none}
+.hero{background:linear-gradient(135deg,#1e1b4b,#312e81 55%,#4338ca);color:#fff;text-align:center;padding:44px 16px 84px}
+.hero h1{margin:0;font-size:clamp(1.6rem,4vw,2.4rem);font-weight:800;letter-spacing:-.02em}
+.hero h1 span{color:#fcd34d}
+.hero p{margin:10px auto 0;max-width:560px;color:#c7d2fe;font-size:.95rem;line-height:1.5}
+.langs{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:20px}
+.langs a,.langs span{padding:6px 14px;border-radius:999px;font-size:.8rem;font-weight:600;border:1px solid rgba(255,255,255,.35);color:#fff}
+.langs a:hover{background:rgba(255,255,255,.15)}
+.langs span{background:#fcd34d;color:#1e1b4b;border-color:#fcd34d}
+.wrap{scroll-margin-top:8px;max-width:960px;margin:-52px auto 0;padding:0 16px 80px}
+.toolbar{position:sticky;top:8px;z-index:20;background:rgba(255,255,255,.96);backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:18px;box-shadow:0 10px 30px rgba(15,23,42,.10);padding:14px}
+.searchbox{position:relative}
+.searchbox svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);width:18px;height:18px;color:var(--muted)}
+.searchbox input{width:100%;padding:13px 44px 13px 42px;border:1px solid var(--line);border-radius:12px;font-size:1rem;background:#fff;outline:none}
+.searchbox input:focus{border-color:var(--pri);box-shadow:0 0 0 3px rgba(79,70,229,.15)}
+.clear{position:absolute;right:8px;top:50%;transform:translateY(-50%);border:0;background:#e2e8f0;color:#475569;width:26px;height:26px;border-radius:50%;cursor:pointer;line-height:1;font-size:15px}
+.controls{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;align-items:center}
+.controls select{padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;font-size:.85rem;font-weight:600;cursor:pointer}
+.btn{padding:9px 14px;border-radius:10px;border:1px solid var(--line);background:#fff;font-size:.85rem;font-weight:700;cursor:pointer;display:inline-flex;gap:6px;align-items:center}
+.btn:hover{background:#f8fafc}
+.btn.album{color:#047857;background:#ecfdf5;border-color:#a7f3d0}
+.btn.artist{color:#6d28d9;background:#f5f3ff;border-color:#ddd6fe}
+.spacer{flex:1}
+.count{font-size:.8rem;font-weight:600;color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 2px 0}
+.chip{display:inline-flex;align-items:center;gap:6px;background:#e0e7ff;color:#3730a3;border:0;border-radius:999px;padding:5px 6px 5px 12px;font-size:.8rem;font-weight:700;cursor:pointer}
+.chip b{background:#3730a3;color:#fff;border-radius:50%;width:18px;height:18px;display:inline-grid;place-items:center;font-size:11px}
+.list{list-style:none;margin:16px 0 0;padding:0;background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:0 1px 3px rgba(15,23,42,.05)}
+.song{display:flex;align-items:center;gap:12px;padding:14px 18px;border-bottom:1px solid #f1f5f9;transition:background .15s}
+.song:last-child{border-bottom:0}
+.song:hover{background:#f8fafc}
+.song-main{flex:1;min-width:0}
+.song-title{font-weight:700;font-size:1.02rem;color:#312e81}
+.song-title:hover{color:var(--pri)}
+.new{display:inline-block;margin-left:8px;background:#fef3c7;color:#b45309;font-size:.65rem;font-weight:800;padding:2px 7px;border-radius:999px;vertical-align:middle;letter-spacing:.04em}
+.meta{margin-top:3px;font-size:.8rem;color:#94a3b8;display:flex;flex-wrap:wrap;gap:2px 6px;align-items:center}
+.ml{border:0;background:none;padding:0;cursor:pointer;font-weight:600;font-size:.8rem}
+.ml.a{color:#059669}.ml.b{color:#7c3aed}
+.ml:hover{text-decoration:underline}
+.notes{flex:none;background:var(--pri);color:#fff;padding:8px 16px;border-radius:10px;font-size:.85rem;font-weight:700;white-space:nowrap}
+.notes:hover{background:var(--pri-d)}
+.empty{text-align:center;padding:60px 20px;background:#fff;border:1px dashed #cbd5e1;border-radius:18px;margin-top:16px}
+.empty h3{margin:0 0 6px;font-size:1.1rem}.empty p{margin:0;color:var(--muted);font-size:.9rem}
+.pager{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;margin-top:16px;font-size:.8rem;color:var(--muted);font-weight:600}
+.pages{display:flex;gap:4px;flex-wrap:wrap}
+.pages button{min-width:34px;height:34px;padding:0 10px;border-radius:8px;border:1px solid var(--line);background:#fff;cursor:pointer;font-weight:700;font-size:.8rem}
+.pages button.on{background:var(--pri);border-color:var(--pri);color:#fff}
+.pages button:disabled{opacity:.45;cursor:default}
+.pages span{padding:0 4px;align-self:center}
+.modal{position:fixed;inset:0;background:rgba(15,23,42,.6);backdrop-filter:blur(4px);z-index:60;display:flex;align-items:center;justify-content:center;padding:16px}
+.sheet{background:#fff;border-radius:18px;width:100%;max-width:680px;max-height:85vh;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 25px 60px rgba(0,0,0,.3)}
+.sheet-h{display:flex;justify-content:space-between;align-items:center;padding:18px 22px;border-bottom:1px solid var(--line)}
+.sheet-h h2{margin:0;font-size:1.15rem}
+.x{border:0;background:#f1f5f9;border-radius:8px;width:34px;height:34px;cursor:pointer;font-size:18px}
+.sheet-s{padding:12px 22px;background:#f8fafc;border-bottom:1px solid var(--line)}
+.sheet-s input{width:100%;padding:10px 14px;border:1px solid var(--line);border-radius:10px;outline:none}
+.sheet-s input:focus{border-color:var(--pri)}
+.grid{padding:18px 22px;overflow-y:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px;background:#f8fafc}
+.item{display:flex;justify-content:space-between;align-items:center;gap:8px;text-align:left;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px;cursor:pointer}
+.item:hover{border-color:#a5b4fc;background:#eef2ff}
+.item b{display:block;font-size:.9rem}.item small{color:#94a3b8;font-size:.75rem}
+.top{position:fixed;right:18px;bottom:18px;width:44px;height:44px;border-radius:50%;border:0;background:var(--pri);color:#fff;font-size:20px;cursor:pointer;box-shadow:0 8px 20px rgba(79,70,229,.35);z-index:30}
+@media(max-width:560px){.song{padding:12px 14px}.notes{padding:7px 12px}.hero{padding:32px 16px 76px}}
+</style>
 </head>
-<body class="min-h-screen">
+<body>
 <div id="global-header"></div>
-    <!-- Unique, non-standard layout container to stay hidden from global search conflicts -->
-    <main class="local-notes-wrapper max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 mt-10">
-        <div class="glass sticky top-6 z-20 p-5 rounded-2xl shadow-xl mb-8">
-            <div class="flex flex-col gap-4">
-                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
-                    <div class="flex items-center space-x-2 text-slate-500">
-                        <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.293A1 1 0 013 6.586V4z" />
-                        </svg>
-                        <span class="text-sm font-bold uppercase tracking-wider">Select Language</span>
-                    </div>
-                    <input type="text" id="songSearch" placeholder="Search songs, artists, or albums..." onkeyup="renderSongs()" class="px-4 py-2 rounded-lg border border-slate-200 text-sm focus:ring-2 focus:ring-blue-500 outline-none w-full md:w-64 text-slate-900 bg-white">
-                </div>
-                
-                <div class="flex flex-wrap items-center justify-between gap-4">
-                    <div class="flex flex-wrap gap-2" id="filter-container">
-                        <button data-lang="all" onclick="setFilter('all')" class="filter-btn active px-5 py-2 rounded-xl border border-slate-200 text-sm font-bold transition-all">All</button>
-                        <button data-lang="Tamil" onclick="setFilter('Tamil')" class="filter-btn px-5 py-2 rounded-xl border border-slate-200 text-sm font-bold transition-all">Tamil</button>
-                        <button data-lang="Telugu" onclick="setFilter('Telugu')" class="filter-btn px-5 py-2 rounded-xl border border-slate-200 text-sm font-bold transition-all">Telugu</button>
-                        <button data-lang="Kannada" onclick="setFilter('Kannada')" class="filter-btn px-5 py-2 rounded-xl border border-slate-200 text-sm font-bold transition-all">Kannada</button>
-                        <button data-lang="Hindi" onclick="setFilter('Hindi')" class="filter-btn px-5 py-2 rounded-xl border border-slate-200 text-sm font-bold transition-all">Hindi</button>
-                        <button data-lang="Malayalam" onclick="setFilter('Malayalam')" class="filter-btn px-5 py-2 rounded-xl border border-slate-200 text-sm font-bold transition-all">Malayalam</button>
-                        <button data-lang="English" onclick="setFilter('English')" class="filter-btn px-5 py-2 rounded-xl border border-slate-200 text-sm font-bold transition-all">English</button>
-                    </div>
 
-                    <div class="flex items-center gap-2 w-full sm:w-auto">
-                        <button onclick="openModal('album')" class="w-1/2 sm:w-auto bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 px-4 py-2 rounded-xl text-sm font-bold transition-all inline-flex items-center justify-center gap-2">
-                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3"></path></svg>
-                            Browse Albums
-                        </button>
-                        <button onclick="openModal('artist')" class="w-1/2 sm:w-auto bg-purple-50 hover:bg-purple-100 text-purple-700 border border-purple-200 px-4 py-2 rounded-xl text-sm font-bold transition-all inline-flex items-center justify-center gap-2">
-                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path></svg>
-                            Browse Artists
-                        </button>
-                    </div>
-                </div>
-            </div>
-        </div>
+<header class="hero">
+  <h1><span>Tamil</span> Keyboard Notes</h1>
+  <p id="subtitle">Simple keyboard notes and chords for Tamil songs.</p>
+  <nav class="langs" id="langs" aria-label="Other languages"></nav>
+</header>
 
-        <div id="local-table-card" class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden mb-20">
-            <div class="overflow-x-auto">
-                <table class="w-full text-left border-collapse">
-                    <thead class="bg-slate-50 border-b border-slate-200">
-                        <tr>
-                            <th class="px-6 py-4 text-xs font-bold text-slate-500 uppercase tracking-wider">Song Name</th>
-                            <th class="px-6 py-4 text-xs font-bold text-slate-500 uppercase tracking-wider hidden sm:table-cell">Artist & Album</th>
-                            <th class="px-6 py-4 text-xs font-bold text-slate-500 uppercase tracking-wider">Language</th>
-                            <th class="px-6 py-4 text-right">Action</th>
-                        </tr>
-                    </thead>
-                    <tbody id="local-songs-body"></tbody>
-                </table>
-            </div>
-            <div id="pagination-container" class="px-6 py-4 bg-slate-50 border-t border-slate-200 flex items-center justify-between flex-wrap gap-4"></div>
-        </div>
-
-        <div id="empty-state" class="hidden text-center py-20 bg-white rounded-2xl border border-dashed border-slate-300">
-            <h3 class="mt-4 text-lg font-semibold text-slate-900">No matching songs found</h3>
-        </div>
-    </main>
-
-    <div id="browseModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
-        <div class="bg-white rounded-2xl max-w-2xl w-full max-h-[80vh] flex flex-col shadow-2xl overflow-hidden scale-95 transition-transform duration-300">
-            <div class="p-6 border-b border-slate-100 flex items-center justify-between">
-                <h2 id="modalTitle" class="text-xl font-bold text-slate-800">Browse</h2>
-                <button onclick="closeModal()" class="text-slate-400 hover:text-slate-600 p-1 rounded-lg hover:bg-slate-100">
-                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
-                </button>
-            </div>
-            <div class="px-6 py-3 bg-slate-50 border-b border-slate-100">
-                <input type="text" id="modalSearchInput" placeholder="Filter list..." onkeyup="filterModalItems()" class="w-full px-4 py-2 rounded-xl border border-slate-200 text-sm outline-none focus:ring-2 focus:ring-blue-500 bg-white text-slate-900">
-            </div>
-            <div id="modalContent" class="p-6 overflow-y-auto grid grid-cols-1 sm:grid-cols-2 gap-3 bg-slate-50"></div>
-        </div>
+<main class="wrap" id="top-anchor">
+  <div class="toolbar" role="search">
+    <div class="searchbox">
+      <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3" stroke-linecap="round"/></svg>
+      <input id="songSearch" type="search" placeholder="Search song, artist or album..." autocomplete="off" aria-label="Search songs">
+      <button class="clear" id="clearBtn" type="button" aria-label="Clear search" hidden>&times;</button>
     </div>
+    <div class="controls">
+      <select id="sortSel" aria-label="Sort songs">
+        <option value="newest">Newest first</option>
+        <option value="az">Song A–Z</option>
+        <option value="za">Song Z–A</option>
+        <option value="artist">By artist</option>
+        <option value="album">By album</option>
+      </select>
+      <button class="btn album" type="button" data-browse="album">&#9835; Albums</button>
+      <button class="btn artist" type="button" data-browse="artist">&#128100; Artists</button>
+      <span class="spacer"></span>
+      <span class="count" id="count" aria-live="polite"></span>
+    </div>
+  </div>
 
-    <div id="footer"></div>
+  <div class="chips" id="chips"></div>
+  <ul class="list" id="list"></ul>
+  <div class="empty" id="empty" hidden><h3 id="emptyTitle">No matching songs found</h3><p id="emptyText">Try a different spelling or clear the filters.</p></div>
+  <div class="pager" id="pager"></div>
+  <noscript><p>Please enable JavaScript to browse the song list.</p></noscript>
+</main>
 
-    <script>
-        if (typeof window.notesAppInitialized === "undefined") {
-            window.notesAppInitialized = true;
+<div class="modal" id="modal" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="sheet-h"><h2 id="modalTitle">Browse</h2><button class="x" id="modalClose" type="button" aria-label="Close">&times;</button></div>
+    <div class="sheet-s"><input id="modalSearch" type="search" placeholder="Filter list..." aria-label="Filter list"></div>
+    <div class="grid" id="modalGrid"></div>
+  </div>
+</div>
 
-            fetch("/footer.html").then(res => res.text()).then(data => document.getElementById("footer").innerHTML = data);
-        }
+<button class="top" id="toTop" type="button" aria-label="Back to top" hidden>&uarr;</button>
+<div id="footer"></div>
 
-        const songData = [
-            
-            { name: "Pethlahemil Piarantharae", artist: "Idanelson", album: "Christmas", lang: "Tamil", url: "/tamil-songs/general/pethlahemil-piarantharae.html" },
-            { name: "Aayiram Jenmangal", artist: "Ravi Bharath", album: "Aayathamaa Vol 6", lang: "Tamil", url: "/tamil-songs/ravi-bharath/aayathamaa-vol-6/aayiram-jenmangal.html" },
-            { name: "Andraadam Andraadam", artist: "Ravi Bharath", album: "Aayathamaa Vol 6", lang: "Tamil", url: "/tamil-songs/ravi-bharath/aayathamaa-vol-6/andraadam-andraadam.html" },
-            { name: "Annachi Annachi", artist: "Ravi Bharath", album: "Aayathamaa Vol 6", lang: "Tamil", url: "/tamil-songs/ravi-bharath/aayathamaa-vol-6/annachi-annachi.html" },
-            { name: "Belathinaal Alla", artist: "Ravi Bharath", album: "Aayathamaa Vol 6", lang: "Tamil", url: "/tamil-songs/ravi-bharath/aayathamaa-vol-6/belathinaal-alla.html" },
-            { name: "Ennai Yaarendru", artist: "Ravi Bharath", album: "Aayathamaa Vol 6", lang: "Tamil", url: "/tamil-songs/ravi-bharath/aayathamaa-vol-6/ennai-yaarendru.html" },
-            { name: "Kaanakoodaathathai", artist: "Ravi Bharath", album: "Aayathamaa Vol 6", lang: "Tamil", url: "/tamil-songs/ravi-bharath/aayathamaa-vol-6/kaanakoodaathathai.html" },
-            { name: "Nallavaru Nallavaru", artist: "Ravi Bharath", album: "Aayathamaa Vol 6", lang: "Tamil", url: "/tamil-songs/ravi-bharath/aayathamaa-vol-6/nallavaru-nallavaru.html" },
-            { name: "Sila Nerangalil", artist: "Ravi Bharath", album: "Aayathamaa Vol 6", lang: "Tamil", url: "/tamil-songs/ravi-bharath/aayathamaa-vol-6/sila-nerangalil.html" },
-            { name: "Um Vazhigalai", artist: "Ravi Bharath", album: "Aayathamaa Vol 6", lang: "Tamil", url: "/tamil-songs/ravi-bharath/aayathamaa-vol-6/um-vazhigalai.html" },
-            { name: "Maatutholuvathil Yesu Piranthaarae", artist: "Paul Thangiah", album: "Christmas", lang: "Tamil", url: "/tamil-songs/paul-thangiah/maatutholuvathil-yesu-piranthaarae.html" },
-            { name: "Nanna Aase Nanna Bayake", artist: "Simon Moses", album: "Mahimeya Arasanu", lang: "Kannada", url: "/kannada-songs/simon-moses/nanna-aase-nanna-bayake.html" },    
-            { name: "Samadhaanam Odhum", artist: "Benny John Joseph", album: "Christmas", lang: "Tamil", url: "/tamil-songs/benny-john-joseph/samadhaanam-odhum.html" },
-            { name: "Koduvenu", artist: "Simon Moses", album: "Mahimeya Arasanu", lang: "Kannada", url: "/kannada-songs/simon-moses/koduvenu.html" },    
-            { name: "Yesaiyya Unga Samugam", artist: "Joseph Aldrin", album: "Pradhana Aasariyarae", lang: "Tamil", url: "/tamil-songs/joseph-aldrin/yesaiah-unga-samugam.html" },
-            { name: "Ellaam Thuthi Umakkae", artist: "Darwin Ebenezer", album: "Kiruba 13", lang: "Tamil", url: "/tamil-songs/darwin-ebenezer/ellam-thuthi-umakkae.html" },
-            { name: "Melulu Nee Melulu", artist: "Philip Jacob", album: "Single ", lang: "Telugu", url: "/telugu-songs/melulu-nee-melulu.html" },            
-            { name: "Yudley Kaalam Maaruthu", artist: "Darwin Ebenezer", album: "Kiruba 13", lang: "Tamil", url: "/tamil-songs/general/yudley-kaalam-maaruthu.html" },
-            { name: "Christmas Endraal", artist: "Ravi Bharath", album: "Aayathamaa Vol 5", lang: "Tamil", url: "/tamil-songs/ravi-bharath/aayathamaa-vol-5/christmas-endraal.html" },
-            { name: "Kaalaiyila Maraiyira", artist: "Ravi Bharath", album: "Aayathamaa Vol 5", lang: "Tamil", url: "/tamil-songs/ravi-bharath/aayathamaa-vol-5/kaalaiyila-maraiyira.html" },
-            { name: "Manamae Nee Yaen", artist: "Ravi Bharath", album: "Aayathamaa Vol 5", lang: "Tamil", url: "/tamil-songs/ravi-bharath/aayathamaa-vol-5/manamae-nee-yaen.html" },
-            { name: "Neerilla Aarathanai", artist: "Ravi Bharath", album: "Aayathamaa Vol 5", lang: "Tamil", url: "/tamil-songs/ravi-bharath/aayathamaa-vol-5/neerilla-aarathanai.html" },
-            { name: "Senaigalin Devanagiya", artist: "Ravi Bharath", album: "Aayathamaa Vol 5", lang: "Tamil", url: "/tamil-songs/ravi-bharath/aayathamaa-vol-5/senaigalin-devanagiya.html" },
-            { name: "Sutha Iruthayathai", artist: "Ravi Bharath", album: "Aayathamaa Vol 5", lang: "Tamil", url: "/tamil-songs/ravi-bharath/aayathamaa-vol-5/sutha-iruthayathai.html" },
-            { name: "Ummai Aaradhikkathan", artist: "Ravi Bharath", album: "Aayathamaa Vol 5", lang: "Tamil", url: "/tamil-songs/ravi-bharath/aayathamaa-vol-5/ummai-aaradhikkathan.html" },
-            { name: "Ummaithaan", artist: "Ravi Bharath", album: "Aayathamaa Vol 5", lang: "Tamil", url: "/tamil-songs/ravi-bharath/aayathamaa-vol-5/ummaithaan-ummai-mattumthaan.html" },
-            { name: "Ungala Pathi", artist: "Ravi Bharath", album: "Aayathamaa Vol 5", lang: "Tamil", url: "/tamil-songs/ravi-bharath/aayathamaa-vol-5/ungala-pathi.html" },
-            { name: "Vallamayin Devanae", artist: "Ravi Bharath", album: "Aayathamaa Vol 5", lang: "Tamil", url: "/tamil-songs/ravi-bharath/aayathamaa-vol-5/vallamayin-devanae.html" },
-            { name: "Kondaaduvom Kondaaduvom", artist: "Nelson", album: "Christmas", lang: "Tamil", url: "/tamil-songs/general/kondaduvom-kondaduvom.html" },
-            { name: "Andugal Mudindhaalum", artist: "Joseph Decal", album: "Ezhupputhalin Satham", lang: "Tamil", url: "/tamil-songs/joseph-decal/andugal-mudindhaalum.html" },
-            { name: "Athimaram Thulir Vidaamal", artist: "Berchmans", album: "JJ Vol 4", lang: "Tamil", url: "/tamil-songs/berchmans/jj-vol-4/athimaram-thulir-vidaamal.html" },
-            { name: "En Kirubai Unakku Pothum", artist: "Berchmans", album: "JJ Vol 4", lang: "Tamil", url: "/tamil-songs/berchmans/jj-vol-4/en-kirubai-unakku-pothum.html" },
-            { name: "Kartharai Nokki Amarnthiruppom", artist: "Berchmans", album: "JJ Vol 4", lang: "Tamil", url: "/tamil-songs/berchmans/jj-vol-4/kartharai-nokki-amarnthiruppom.html" },
-            { name: "Karthavae Umathu", artist: "Berchmans", album: "JJ Vol 4", lang: "Tamil", url: "/tamil-songs/berchmans/jj-vol-4/karthavae-umathu.html" },
-            { name: "Magimai Umakandro", artist: "Berchmans", album: "JJ Vol 4", lang: "Tamil", url: "/tamil-songs/berchmans/jj-vol-4/magimai-umakandro.html" },
-            { name: "Puthiya Paadal Paadi", artist: "Berchmans", album: "JJ Vol 4", lang: "Tamil", url: "/tamil-songs/berchmans/jj-vol-4/puthiya-paadal-paadi.html" },
-            { name: "Ummaalae Naan Oru", artist: "Berchmans", album: "JJ Vol 4", lang: "Tamil", url: "/tamil-songs/berchmans/jj-vol-4/ummaalae-naan-oru.html" },
-            { name: "Ummai Nambi Unthan Paatham", artist: "Berchmans", album: "JJ Vol 4", lang: "Tamil", url: "/tamil-songs/berchmans/jj-vol-4/ummai-nambi-unthan-paatham.html" },
-            { name: "Yesu Paatham", artist: "Berchmans", album: "JJ Vol 4", lang: "Tamil", url: "/tamil-songs/berchmans/jj-vol-4/yesu-paatham.html" },{ name: "Saare Jahaan Ka Ujaala", artist: "One Tribe", album: "Single", lang: "Hindi", url: "/hindi-songs/saare-jahaan-ka-ujaala.html" },    
-            { name: "Yesayya Janisidanu", artist: "Subbarao", album: "Christmas", lang: "Kannada", url: "/kannada-songs/yesayya-janisidanu-aanandhavae.html" },    
-            { name: "Iduvaregu Nanna Nadesiddu", artist: "Simon Moses", album: "Mahimeya Arasanu", lang: "Kannada", url: "/kannada-songs/iduvaregu-nanna-nadesiddu.html" },    
-            { name: "Kerubiyaru Seraphiyaru", artist: "Simon Moses", album: "Mahimeya Arasanu", lang: "Kannada", url: "/kannada-songs/kerubiyaru-seraphiyaru.html" },    
-            { name: "Ummodu Thaan Naaniruppaen", artist: "Joseph Decal", album: "Ezhupputhalin Satham", lang: "Tamil", url: "/tamil-songs/joseph-decal/ummodu-thaan-naaniruppen.html" },
-            { name: "Urakunduma Nilichi", artist: "Chandra Rudrapati", album: "Single ", lang: "Telugu", url: "/telugu-songs/urakunduma-nilichi-choduma.html" },            
-            { name: "Prabhu Kristhesu Neeke", artist: "Zion Songs", album: "Single ", lang: "Telugu", url: "/telugu-songs/prabhu-kristhesu-neeke.html" },            
-            { name: "Panindhu Kunindhu", artist: "Wesley Maxwell", album: "Single", lang: "Tamil", url: "/tamil-songs/wesley-maxwell/panindhu-kunindhu.html" },
-            { name: "Aaradhane Ninage", artist: "Simon Moses", album: "Mahimeya Arasanu", lang: "Kannada", url: "/kannada-songs/aaradhane-ninage.html" },    
-            { name: "Aaruthalin Deivamae", artist: "Berchmans", album: "JJ Vol 3", lang: "Tamil", url: "/tamil-songs/berchmans/jj-vol-3/aaruthalin-deivamae.html" },
-            { name: "Bayapadamaataen Naan", artist: "Berchmans", album: "JJ Vol 3", lang: "Tamil", url: "/tamil-songs/berchmans/jj-vol-3/bayapadamaataen-naan.html" },
-            { name: "Devanae Aarathikkindraen", artist: "Berchmans", album: "JJ Vol 3", lang: "Tamil", url: "/tamil-songs/berchmans/jj-vol-3/devanae-aarathikkindraen.html" },
-            { name: "Endrum Aanantham", artist: "Berchmans", album: "JJ Vol 3", lang: "Tamil", url: "/tamil-songs/berchmans/jj-vol-3/endrum-aanantham.html" },
-            { name: "Ethanai Nanmaigal", artist: "Berchmans", album: "JJ Vol 3", lang: "Tamil", url: "/tamil-songs/berchmans/jj-vol-3/ethanai-nanmaigal.html" },
-            { name: "Kartharaiye Thuthippaen", artist: "Berchmans", album: "JJ Vol 3", lang: "Tamil", url: "/tamil-songs/berchmans/jj-vol-3/kartharaiyae-thuthippaen.html" },
-            { name: "Naan Yesuvin Pilla", artist: "Berchmans", album: "JJ Vol 3", lang: "Tamil", url: "/tamil-songs/berchmans/jj-vol-3/naan-yesuvin-pilla.html" },
-            { name: "Nadanamadi Sthotharippaen", artist: "Berchmans", album: "JJ Vol 3", lang: "Tamil", url: "/tamil-songs/berchmans/jj-vol-3/nadanamadi-sthotharippaen.html" },
-            { name: "Pothagar Vanthuvittar", artist: "Berchmans", album: "JJ Vol 3", lang: "Tamil", url: "/tamil-songs/berchmans/jj-vol-3/pothagar-vanthuvittar.html" },
-            { name: "Uthavi Varum Kanmalai", artist: "Berchmans", album: "JJ Vol 3", lang: "Tamil", url: "/tamil-songs/berchmans/jj-vol-3/uthavi-varum-kanmalai.html" },    
-            { name: "Aarathippaen Naan", artist: "Berchmans", album: "JJ Vol 2", lang: "Tamil", url: "/tamil-songs/berchmans/jj-vol-2/aarathippaen-naan-aarathippaen.html" },
-            { name: "Deivamae Yesuvae", artist: "Berchmans", album: "JJ Vol 2", lang: "Tamil", url: "/tamil-songs/berchmans/jj-vol-2/deivamae-yesuvae.html" },
-            { name: "En Yesu Raajavukkae", artist: "Berchmans", album: "JJ Vol 2", lang: "Tamil", url: "/tamil-songs/berchmans/jj-vol-2/en-yesu-raajavukkae.html" },
-            { name: "Kalangathae Kalangathae", artist: "Berchmans", album: "JJ Vol 2", lang: "Tamil", url: "/tamil-songs/berchmans/jj-vol-2/kalangathae-kalangathae.html" },
-            { name: "Kartharai Nambidungal", artist: "Berchmans", album: "JJ Vol 2", lang: "Tamil", url: "/tamil-songs/berchmans/jj-vol-2/kartharai-nambidungal.html" },
-            { name: "Nalla Samarian Yesu", artist: "Berchmans", album: "JJ Vol 2", lang: "Tamil", url: "/tamil-songs/berchmans/jj-vol-2/nalla-samarian-yesu.html" },
-            { name: "Oru Thai Thaetruvathu Pol", artist: "Berchmans", album: "JJ Vol 2", lang: "Tamil", url: "/tamil-songs/berchmans/jj-vol-2/oru-thai-thaetruvathu-pol.html" },
-            { name: "Thaaveethaipola Nadanamaadi", artist: "Berchmans", album: "JJ Vol 2", lang: "Tamil", url: "/tamil-songs/berchmans/jj-vol-2/thaaveethaipola-nadanamaadi.html" },
-            { name: "Ummai Pirinthu Vaazha", artist: "Berchmans", album: "JJ Vol 2", lang: "Tamil", url: "/tamil-songs/berchmans/jj-vol-2/ummai-pirinthu-vaazha.html" },
-            { name: "Vetrikodi Pidithiduvom", artist: "Berchmans", album: "JJ Vol 2", lang: "Tamil", url: "/tamil-songs/berchmans/jj-vol-2/vetrikodi-pidithiduvom.html" },
-            { name: "Yesu Koodavaruvaar", artist: "Berchmans", album: "JJ Vol 2", lang: "Tamil", url: "/tamil-songs/berchmans/jj-vol-2/yesu-koodavaruvaar.html" },
-            { name: "Kaibidada Devarae", artist: "Simon Moses", album: "Mahimeya Arasanu", lang: "Kannada", url: "/kannada-songs/kaibidada-devarae.html" },
-            { name: "Ondru Koodi Kondaaduvom", artist: "Paul Thangiah", album: "Single", lang: "Tamil", url: "/tamil-songs/paul-thangiah/ondru-koodi-kondaaduvom.html" },
-            { name: "Anaadhaigalin Dheivamae", artist: "Ravi Bharath", album: "Aayathamaa Vol 4", lang: "Tamil", url: "/tamil-songs/ravi-bharath/aayathamaa-vol-4/anaadhaigalin-dheivamae.html" },
-            { name: "Anbin Uruvaanavarae", artist: "Ravi Bharath", album: "Aayathamaa Vol 4", lang: "Tamil", url: "/tamil-songs/ravi-bharath/aayathamaa-vol-4/anbin-uruvaanavarae.html" },
-            { name: "Buthiyulla Sthree", artist: "Ravi Bharath", album: "Aayathamaa Vol 4", lang: "Tamil", url: "/tamil-songs/ravi-bharath/aayathamaa-vol-4/buthiyulla-sthree.html" },
-            { name: "En Ennangalai Maatrum", artist: "Ravi Bharath", album: "Aayathamaa Vol 4", lang: "Tamil", url: "/tamil-songs/ravi-bharath/aayathamaa-vol-4/en-ennangalai-maatrum.html" },
-            { name: "Paranae En Ithayathil Vaarum", artist: "Ravi Bharath", album: "Aayathamaa Vol 4", lang: "Tamil", url: "/tamil-songs/ravi-bharath/aayathamaa-vol-4/paranae-en-ithayathil-vaarum.html" },
-            { name: "Ragasiyamaai Oru Varugai", artist: "Ravi Bharath", album: "Aayathamaa Vol 4", lang: "Tamil", url: "/tamil-songs/ravi-bharath/aayathamaa-vol-4/ragasiyamaai-oru-varugai.html" },
-            { name: "Thanimaiyil Ummai", artist: "Ravi Bharath", album: "Aayathamaa Vol 4", lang: "Tamil", url: "/tamil-songs/ravi-bharath/aayathamaa-vol-4/thanimaiyil-ummai.html" },
-            { name: "Ummaal Azhaikkappattu", artist: "Ravi Bharath", album: "Aayathamaa Vol 4", lang: "Tamil", url: "/tamil-songs/ravi-bharath/aayathamaa-vol-4/ummaal-azhaikkappattu.html" },
-            { name: "Yedho Kirubaiyila Vaazhka", artist: "Ravi Bharath", album: "Aayathamaa Vol 4", lang: "Tamil", url: "/tamil-songs/ravi-bharath/aayathamaa-vol-4/yedho-kirubaiyila-vaazhka.html" },
-            { name: "Yeshua Yeshua", artist: "Ravi Bharath", album: "Aayathamaa Vol 4", lang: "Tamil", url: "/tamil-songs/ravi-bharath/aayathamaa-vol-4/yeshua-yeshua.html" },
-            { name: "Ekkaalamum Sthotharippaen", artist: "Johnsam Joyson", album: "Karunayin Pravagam", lang: "Tamil", url: "/tamil-songs/johnsam-joyson/ekkaalamum-sthotharippaen.html" },                
-            { name: "Vaasalgalai Thirappavarae", artist: "Davidsam Joyson", album: "Thazhvil Ninaithavarae", lang: "Tamil", url: "/tamil-songs/davidsam-joyson/vaasalgalai-thirappavarae.html" },
-            { name: "Amen Amen", artist: "Ravi Bharath", album: "Aayathamaa Vol 3", lang: "Tamil", url: "/tamil-songs/ravi-bharath/aayathamaa-vol-3/amen-amen.html" },
-            { name: "En Devanae Ennai Thodum", artist: "Ravi Bharath", album: "Aayathamaa Vol 3", lang: "Tamil", url: "/tamil-songs/ravi-bharath/aayathamaa-vol-3/en-devanae-ennai-thodum.html" },
-            { name: "Ennai Verumayaakinaen", artist: "Ravi Bharath", album: "Aayathamaa Vol 3", lang: "Tamil", url: "/tamil-songs/ravi-bharath/aayathamaa-vol-3/ennai-verumayaakinaen.html" },
-            { name: "Maaymaala Vaalkai", artist: "Ravi Bharath", album: "Aayathamaa Vol 3", lang: "Tamil", url: "/tamil-songs/ravi-bharath/aayathamaa-vol-3/maaymaala-vaalkai.html" },
-            { name: "Naan Oru Paavi", artist: "Ravi Bharath", album: "Aayathamaa Vol 3", lang: "Tamil", url: "/tamil-songs/ravi-bharath/aayathamaa-vol-3/naan-oru-paavi.html" },
-            { name: "Samathaanam Vaendumaa", artist: "Ravi Bharath", album: "Aayathamaa Vol 3", lang: "Tamil", url: "/tamil-songs/ravi-bharath/aayathamaa-vol-3/samathaanam-vaendumaa.html" },
-            { name: "Ulagai Retchippavarae", artist: "Ravi Bharath", album: "Aayathamaa Vol 3", lang: "Tamil", url: "/tamil-songs/ravi-bharath/aayathamaa-vol-3/ulagai-retchippavarae.html" },
-            { name: "Vandhanamappa Vandhanamae", artist: "Ravi Bharath", album: "Aayathamaa Vol 3", lang: "Tamil", url: "/tamil-songs/ravi-bharath/aayathamaa-vol-3/vandhanamappa-vandhanamae.html" },
-            { name: "Viduthalai Thaarumae", artist: "Ravi Bharath", album: "Aayathamaa Vol 3", lang: "Tamil", url: "/tamil-songs/ravi-bharath/aayathamaa-vol-3/viduthalai-thaarumae.html" },
-            { name: "Yesaiyaa Um Paatham", artist: "Ravi Bharath", album: "Aayathamaa Vol 3", lang: "Tamil", url: "/tamil-songs/ravi-bharath/aayathamaa-vol-3/yesaiyaa-um-paatham.html" },
-            { name: "Yaakobin Devan En Devan", artist: "Johnsam Joyson", album: "Karunayin Pravagam", lang: "Tamil", url: "/tamil-songs/johnsam-joyson/yakobin-devan-en-devan.html" },            
-            { name: "Ennai Jeeva Baliyaai", artist: "Simon", album: "Single", lang: "Tamil", url: "/tamil-songs/general/ennai-jeeva-baliyaai.html" },        
-            { name: "Marithare Unakkaka Kurusil", artist: "TPM", album: "Single", lang: "Tamil", url: "/tamil-songs/general/marithare-unakkaka-kurusil.html" },    
-            { name: "Kirubai Tharum Devane", artist: "Paul Thangiah", album: "Namaskaram Devanae", lang: "Tamil", url: "/tamil-songs/paul-thangiah/Kirubai-Tharum-Devane.html" },
-            { name: "Chaatinchudi Manushya", artist: "Unknown", album: "Andhra kristhava keerthanalu ", lang: "Telugu", url: "/telugu-songs/Chaatinchudi-Manushya-Jaathi.html" },            
-            { name: "Athiparishududavu", artist: "Hosannah Ministries", album: "Single", lang: "Telugu", url: "/telugu-songs/Athiparishududavu.html" },            
-            { name: "Deva Nee Thalampulu", artist: "Hema John", album: "Single", lang: "Telugu", url: "/telugu-songs/Deva-Nee-Thalampulu-Naa-Kentho.html" },        
-            { name: "Ikyatanu", artist: "Babanna", album: "Single", lang: "Telugu", url: "/telugu-songs/IKYATANU.html" },
-            { name: "Devanin Aalayam", artist: "Ravi Bharath", album: "Aayathamaa Vol 2", lang: "Tamil", url: "/tamil-songs/ravi-bharath/aayathamaa-vol-2/Devanin-Aalayam.html" },
-            { name: "Dhaasanagiya Yakkobe", artist: "Ravi Bharath", album: "Aayathamaa Vol 2", lang: "Tamil", url: "/tamil-songs/ravi-bharath/aayathamaa-vol-2/Dhaasanagiya-Yakkobe.html" },
-            { name: "Manidhanin Aalosanai", artist: "Ravi Bharath", album: "Aayathamaa Vol 2", lang: "Tamil", url: "/tamil-songs/ravi-bharath/aayathamaa-vol-2/Manidhanin-Aalosanai.html" },
-            { name: "Maranam Varudhu", artist: "Ravi Bharath", album: "Aayathamaa Vol 2", lang: "Tamil", url: "/tamil-songs/ravi-bharath/aayathamaa-vol-2/Maranam-Varudhu.html" },
-            { name: "Muthirai Muthirai", artist: "Ravi Bharath", album: "Aayathamaa Vol 2", lang: "Tamil", url: "/tamil-songs/ravi-bharath/aayathamaa-vol-2/Muthirai-Muthirai.html" },
-            { name: "Naan Naanaagavae", artist: "Ravi Bharath", album: "Aayathamaa Vol 2", lang: "Tamil", url: "/tamil-songs/ravi-bharath/aayathamaa-vol-2/Naan-Naanaagavae.html" },
-            { name: "Neerae Vazhi Neerae", artist: "Ravi Bharath", album: "Aayathamaa Vol 2", lang: "Tamil", url: "/tamil-songs/ravi-bharath/aayathamaa-vol-2/Neerae-Vazhi-Neerae.html" },
-            { name: "Pasunthol Porthiya", artist: "Ravi Bharath", album: "Aayathamaa Vol 2", lang: "Tamil", url: "/tamil-songs/ravi-bharath/aayathamaa-vol-2/Pasunthol-Porthiya.html" },
-            { name: "Pothum Pothum", artist: "Ravi Bharath", album: "Aayathamaa Vol 2", lang: "Tamil", url: "/tamil-songs/ravi-bharath/aayathamaa-vol-2/Pothum-Pothum.html" },
-            { name: "Vaarthaiyai Anuppiye", artist: "Ravi Bharath", album: "Aayathamaa Vol 2", lang: "Tamil", url: "/tamil-songs/ravi-bharath/aayathamaa-vol-2/Vaarthaiyai-Anuppiye.html" },
-            { name: "Andha Sooriyan", artist: "Ravi Bharath", album: "Aayathamaa Vol 1", lang: "Tamil", url: "/tamil-songs/ravi-bharath/aayathamaa-vol-1/Andha-Sooriyan.html" },
-            { name: "Egipthilirunthu Kaananukku", artist: "Ravi Bharath", album: "Aayathamaa Vol 1", lang: "Tamil", url: "/tamil-songs/ravi-bharath/aayathamaa-vol-1/Egipthilirunthu-Kaananukku.html" },
-            { name: "Netru Indru Naalai", artist: "Ravi Bharath", album: "Aayathamaa Vol 1", lang: "Tamil", url: "/tamil-songs/ravi-bharath/aayathamaa-vol-1/Netru-Indru-Naalai.html" },
-            { name: "Pidhavay Potri", artist: "Ravi Bharath", album: "Aayathamaa Vol 1", lang: "Tamil", url: "/tamil-songs/ravi-bharath/aayathamaa-vol-1/Pidhavay-Potri.html" },
-            { name: "Sthothiramae Sthothiramae", artist: "Ravi Bharath", album: "Aayathamaa Vol 1", lang: "Tamil", url: "/tamil-songs/ravi-bharath/aayathamaa-vol-1/Sthothiramae-Sthothiramae.html" },
-            { name: "Ulagam Thondrum", artist: "Ravi Bharath", album: "Aayathamaa Vol 1", lang: "Tamil", url: "/tamil-songs/ravi-bharath/aayathamaa-vol-1/Ulagam-Thondrum.html" },
-            { name: "Vaa Endrazhaikum", artist: "Ravi Bharath", album: "Aayathamaa Vol 1", lang: "Tamil", url: "/tamil-songs/ravi-bharath/aayathamaa-vol-1/Vaa-Endrazhaikum.html" },
-            { name: "Yaaridam Solven", artist: "Ravi Bharath", album: "Aayathamaa Vol 1", lang: "Tamil", url: "/tamil-songs/ravi-bharath/aayathamaa-vol-1/Yaaridam-Solven.html" },
-            { name: "Yesuvai Nesikka Thodanginaen", artist: "Ravi Bharath", album: "Aayathamaa Vol 1", lang: "Tamil", url: "/tamil-songs/ravi-bharath/aayathamaa-vol-1/Yesuvai-Nesikka-Thodanginaen.html" },
-            { name: "Aayathamaa Aayathamaa", artist: "Ravi Bharath", album: "Aayathamaa Vol 1", lang: "Tamil", url: "/tamil-songs/ravi-bharath/aayathamaa-vol-1/Aayathamaa-Aayathamaa.html" },
-            { name: "Sarva Valla Devan Peyar", artist: "Paul Thangiah", album: "Ven Puraavae Varuga", lang: "Tamil", url: "/tamil-songs/paul-thangiah/Sarva-Valla-Devan-Peyar.html" },
-            { name: "Indiyavil Yesu Naamam", artist: "Paul Thangiah", album: "Ven Puraavae Varuga", lang: "Tamil", url: "/tamil-songs/paul-thangiah/Indiyavil-Yesu-Namam.html" },
-            { name: "Yesu Raja Yelai", artist: "Berchmans", album: "JJ Vol 1", lang: "Tamil", url: "/tamil-songs/berchmans/jj-vol-1/yesu-raja-yelai.html" },
-            { name: "Yaar Ennai Kaivittalum", artist: "Berchmans", album: "JJ Vol 1", lang: "Tamil", url: "/tamil-songs/berchmans/jj-vol-1/yaar-ennai-kaivittalum.html" },
-            { name: "Ummodu Irukkanumae", artist: "Berchmans", album: "JJ Vol 1", lang: "Tamil", url: "/tamil-songs/berchmans/jj-vol-1/ummodu-irukkanumae.html" },
-            { name: "Thaedi Vantha Deivam Yesu", artist: "Berchmans", album: "JJ Vol 1", lang: "Tamil", url: "/tamil-songs/berchmans/jj-vol-1/thaedi-vantha-deivam-yesu.html" },
-            { name: "Singa Kuttigal", artist: "Berchmans", album: "JJ Vol 1", lang: "Tamil", url: "/tamil-songs/berchmans/jj-vol-1/singa-kuttigal.html" },
-            { name: "Nandri Nandri Nandri", artist: "Berchmans", album: "JJ Vol 1", lang: "Tamil", url: "/tamil-songs/berchmans/jj-vol-1/nandri-nandri-nandri.html" },
-            { name: "Kiristhuvukkul Vaazhum Enakku", artist: "Berchmans", album: "JJ Vol 1", lang: "Tamil", url: "/tamil-songs/berchmans/jj-vol-1/kiristhuvukkul-vaazhum-enakku.html" },
-            { name: "Isravaelae Bayapadathae", artist: "Berchmans", album: "JJ Vol 1", lang: "Tamil", url: "/tamil-songs/berchmans/jj-vol-1/isravaelae-bayapadathae.html" },
-            { name: "En Paavangal", artist: "Berchmans", album: "JJ Vol 1", lang: "Tamil", url: "/tamil-songs/berchmans/jj-vol-1/en-paavangal.html" },
-            { name: "Adimai Naan Aandavarae", artist: "Berchmans", album: "JJ Vol 1", lang: "Tamil", url: "/tamil-songs/berchmans/jj-vol-1/adimai-naan-aandavarae.html" },
-            { name: "Aandavarae Um Paatham", artist: "Berchmans", album: "JJ Vol 1", lang: "Tamil", url: "/tamil-songs/berchmans/jj-vol-1/aandavarae-um-paatham.html" },    
-            { name: "Naan Bayapadavae Maataen", artist: "HMS", album: "Single", lang: "Tamil", url: "/tamil-songs/general/Naan-Bayapadavae-Maataen.html" },
-            { name: "Urudhiyanadhu Unga Vaarthai", artist: "Ravi Bharath", album: "Aayathamaa Vol 8", lang: "Tamil", url: "/tamil-songs/ravi-bharath/Urudhiyanadhu-Unga-Vaarthai.html" },
-            { name: "Yutham Seiya Purapaduvom", artist: "Paul Thangiah", album: "Abishaega Naathaa", lang: "Tamil", url: "/tamil-songs/paul-thangiah/Yutham-Seiya-Purapaduvom.html" },
-            { name: "YEHOVA SHALOM", artist: "Unknown", album: "Single", lang: "Tamil", url: "/tamil-songs/general/YEHOVA-SHALOM.html" },
-            { name: "Nee Visvasa Navalo", artist: "Unknown", album: "Single", lang: "Telugu", url: "/telugu-songs/Nee-Visvasa-Navalo.html" },
-            { name: "Azhaitheer Pinthodarnthaen", artist: "Praiselin Stephen", album: "Single", lang: "Tamil", url: "/tamil-songs/general/Azhaitheer-Pinthodarnthaen.html" },
-            { name: "Nandri Solli Paaduven", artist: "Hema John", album: "Single", lang: "Tamil", url: "/tamil-songs/general/Nandri-solli-paaduven.html" },
-            { name: "Uyaramum Unnathamumaana", artist: "Wesley Maxwell", album: "Single", lang: "Tamil", url: "/tamil-songs/general/Uyaramum-Unnathamumaana.html" },
-            { name: "Thuthi Thuthi Yesuvai", artist: "Paul Thangiah", album: "Indhiya Enathu Vaanjai", lang: "Tamil", url: "/tamil-songs/paul-thangiah/Thuthi-Thuthi-Yesuvai.html" },
-            { name: "En Nenapave Irupavare Yesayya", artist: "Anandharaj", album: "Single", lang: "Tamil", url: "/tamil-songs/general/En-Nenapave-Irupavare-Yesayya.html" },
-            { name: "Oottru Thanneerae Enthan", artist: "Berchmans", album: "Visuvaasa Geethangal", lang: "Tamil", url: "/tamil-songs/berchmans/visuvaasa-geethangal/Oottru-Thanneerae-Enthan.html" },
-            { name: "Oppattra En Selvamae", artist: "Berchmans", album: "Visuvaasa Geethangal", lang: "Tamil", url: "/tamil-songs/berchmans/visuvaasa-geethangal/Oppattra-En-Selvamae.html" },
-            { name: "Saronin Roja Ivar", artist: "Berchmans", album: "Visuvaasa Geethangal", lang: "Tamil", url: "/tamil-songs/berchmans/visuvaasa-geethangal/Saronin-Roja-Ivar.html" },
-            { name: "Siluvayil Thongum Yesu", artist: "Berchmans", album: "Visuvaasa Geethangal", lang: "Tamil", url: "/tamil-songs/berchmans/visuvaasa-geethangal/Siluvayil-Thongum-Yesu.html" },
-            { name: "Sonnapadi Uyirthelunthar", artist: "Berchmans", album: "Visuvaasa Geethangal", lang: "Tamil", url: "/tamil-songs/berchmans/visuvaasa-geethangal/Sonnapadi-Uyirthelunthar.html" },
-            { name: "Sumanthu Kaakkum Yesuvidam", artist: "Berchmans", album: "Visuvaasa Geethangal", lang: "Tamil", url: "/tamil-songs/berchmans/visuvaasa-geethangal/Sumanthu-Kaakkum-Yesuvidam.html" },
-            { name: "Ummai Nokki Parkkindraen", artist: "Berchmans", album: "Visuvaasa Geethangal", lang: "Tamil", url: "/tamil-songs/berchmans/visuvaasa-geethangal/Ummai-Nokki-Parkkindraen.html" },
-            { name: "Unnathathin Aaviyai Unthan", artist: "Berchmans", album: "Visuvaasa Geethangal", lang: "Tamil", url: "/tamil-songs/berchmans/visuvaasa-geethangal/Unnathathin-Aaviyai-Unthan.html" },
-            { name: "Yaar Pirikka Mudiyum En", artist: "Berchmans", album: "Visuvaasa Geethangal", lang: "Tamil", url: "/tamil-songs/berchmans/visuvaasa-geethangal/Yaar-Pirikka-Mudiyum-En.html" },
-            { name: "Yaar Vaendum Naatha", artist: "Berchmans", album: "Visuvaasa Geethangal", lang: "Tamil", url: "/tamil-songs/berchmans/visuvaasa-geethangal/Yaar-Vaendum-Naatha.html" },
-            { name: "Yesu Nam Pinigalai", artist: "Berchmans", album: "Visuvaasa Geethangal", lang: "Tamil", url: "/tamil-songs/berchmans/visuvaasa-geethangal/Yesu-Nam-Pinigalai.html" },
-            { name: "Yesu Nammodu Indru", artist: "Berchmans", album: "Visuvaasa Geethangal", lang: "Tamil", url: "/tamil-songs/berchmans/visuvaasa-geethangal/Yesu-Nammodu-Indru.html" },
-            { name: "Yesu Pothumae Enakku", artist: "Berchmans", album: "Visuvaasa Geethangal", lang: "Tamil", url: "/tamil-songs/berchmans/visuvaasa-geethangal/Yesu-Pothumae-Enakku.html" },
-            { name: "Halleluiah Elshadai", artist: "Paul Thangiah", album: "Paraloga Devanae", lang: "Tamil", url: "/tamil-songs/paul-thangiah/Halleluia-Elshadai.html" },
-            { name: "Deevinchave Samruddiga", artist: "Suhaas Prince", album: "Single", lang: "Telugu", url: "/telugu-songs/DEEVINCHAVE-SAMRUDDIGA.html" },
-            { name: "Parisutha Aaviyai Ootridumae", artist: "Paul Thangiah", album: "Ven Puraave Varuga", lang: "Tamil", url: "/tamil-songs/paul-thangiah/Parisutha-Aaviyai-Ootridumae.html" },
-            { name: "Neelone Anandham", artist: "Mark Ronald", album: "Single", lang: "Telugu", url: "/telugu-songs/Neelone-Anandham.html" },
-            { name: "Emaina Cheyagalavu", artist: "Daniel Praneeth", album: "Single", lang: "Telugu", url: "/telugu-songs/Emaina-Cheyagalavu.html" },
-            { name: "Adbhutam Cheyumaya", artist: "Paul Moses", album: "Unknown", lang: "Telugu", url: "/telugu-songs/Adbhutam-cheyumaya.html" },
-            { name: "Hallelujah Sthuthi Mahima", artist: "Unknown", album: "Unknown", lang: "Telugu", url: "/telugu-songs/Hallelujah-Sthuthi-Mahima.html" },
-            { name: "Kondaduvom Naam", artist: "Paul Thangiah", album: "Neer Vaendum", lang: "Tamil", url: "/tamil-songs/paul-thangiah/Kondaduvom-Naam.html" },
-            { name: "Yesu Kristhu Aandavar", artist: "Paul Thangiah", album: "Indhiya Enathu Vaanjai", lang: "Tamil", url: "/tamil-songs/paul-thangiah/Yesu-Kristhu-Aandavar.html" },
-            { name: "Unga Samugathilae", artist: "Bennet Christopher", album: "Single", lang: "Tamil", url: "/tamil-songs/general/Unga-Samugathilae.html" },
-            { name: "Vedanin kanniku Thapinom", artist: "Berchmans", album: "Jebathotta Jeya Geethangal", lang: "Tamil", url: "/tamil-songs/berchmans/Vedanin-kanniku-thapinom.html" },
-            { name: "Kaanikkai Thanthom Karthaavae", artist: "Berchmans", album: "Visuvaasa Geethangal", lang: "Tamil", url: "/tamil-songs/berchmans/visuvaasa-geethangal/Kaanikkai-Thanthom-Karthaavae.html" },
-            { name: "Karam Pidithu Vazhinadathum", artist: "Berchmans", album: "Visuvaasa Geethangal", lang: "Tamil", url: "/tamil-songs/berchmans/visuvaasa-geethangal/Karam-Pidithu-Vazhinadathum.html" },
-            { name: "Koopidum Kuralthanai Kaetu", artist: "Berchmans", album: "Visuvaasa Geethangal", lang: "Tamil", url: "/tamil-songs/berchmans/visuvaasa-geethangal/Koopidum-Kuralthanai-Kaetu.html" },
-            { name: "Maritha Yesu Uyirthuvittar", artist: "Berchmans", album: "Visuvaasa Geethangal", lang: "Tamil", url: "/tamil-songs/berchmans/visuvaasa-geethangal/Maritha-Yesu-Uyirthuvittar.html" },
-            { name: "Naalaya Thinathai", artist: "Berchmans", album: "Visuvaasa Geethangal", lang: "Tamil", url: "/tamil-songs/berchmans/visuvaasa-geethangal/Naalaya-Thinathai.html" },
-            { name: "Naan Bayappadum Naalinilae", artist: "Berchmans", album: "Visuvaasa Geethangal", lang: "Tamil", url: "/tamil-songs/berchmans/visuvaasa-geethangal/Naan-Bayappadum-Naalinilae.html" },
-            { name: "Naan Unnai Vittu Vilaguvathillai", artist: "Berchmans", album: "Visuvaasa Geethangal", lang: "Tamil", url: "/tamil-songs/berchmans/visuvaasa-geethangal/Naan-Unnai-Vittu-Vilaguvathillai.html" },
-            { name: "Nandriyaal Thuthipaadu", artist: "Berchmans", album: "Visuvaasa Geethangal", lang: "Tamil", url: "/tamil-songs/berchmans/visuvaasa-geethangal/Nandriyaal-Thuthipaadu.html" },
-            { name: "Kankalai Yeredupen", artist: "Paul Thangiah", album: "Indhiya Enathu Vaanjai", lang: "Tamil", url: "/tamil-songs/paul-thangiah/Kankalai-Yeredupen.html" },
-            { name: "Enthan Yesu Kaividamaataar", artist: "Berchmans", album: "Visuvaasa Geethangal", lang: "Tamil", url: "/tamil-songs/berchmans/visuvaasa-geethangal/Enthan-Yesu-Kaividamaataar.html" },
-            { name: "Eppadi Paaduvaen Naan", artist: "Berchmans", album: "Visuvaasa Geethangal", lang: "Tamil", url: "/tamil-songs/berchmans/visuvaasa-geethangal/Eppadi-Paaduvaen-Naan.html" },
-            { name: "Ezhaigalin Belanae", artist: "Berchmans", album: "Visuvaasa Geethangal", lang: "Tamil", url: "/tamil-songs/berchmans/visuvaasa-geethangal/Ezhaigalin-Belanae.html" },
-            { name: "Immattum Kaivida Devan", artist: "Berchmans", album: "Visuvaasa Geethangal", lang: "Tamil", url: "/tamil-songs/berchmans/visuvaasa-geethangal/Immattum-Kaivida-Devan.html" },
-            { name: "Kaangindra Devan Nam Devan", artist: "Berchmans", album: "Visuvaasa Geethangal", lang: "Tamil", url: "/tamil-songs/berchmans/visuvaasa-geethangal/Kaangindra-Devan-Nam-Devan.html" },
-            { name: "Kalangaathae Maganae Thigai", artist: "Berchmans", album: "Visuvaasa Geethangal", lang: "Tamil", url: "/tamil-songs/berchmans/visuvaasa-geethangal/Kalangaathae-Maganae-Thigai.html" },
-            { name: "En Aathmaavum Sareeramum", artist: "Berchmans", album: "Visuvaasa Geethangal", lang: "Tamil", url: "/tamil-songs/berchmans/visuvaasa-geethangal/En-Aathmaavum-Sareeramum.html" },
-            { name: "En Maeipparae Yaesayya", artist: "Berchmans", album: "Visuvaasa Geethangal", lang: "Tamil", url: "/tamil-songs/berchmans/visuvaasa-geethangal/En-Maeipparae-Yaesayya.html" },
-            { name: "Engal Devan Vallavarae", artist: "Berchmans", album: "Visuvaasa Geethangal", lang: "Tamil", url: "/tamil-songs/berchmans/visuvaasa-geethangal/Engal-Devan-Vallavarae.html" },
-            { name: "Engu Pogireer", artist: "Berchmans", album: "Visuvaasa Geethangal", lang: "Tamil", url: "/tamil-songs/berchmans/visuvaasa-geethangal/Engu-Pogireer.html" },
-            { name: "Ennai Thaedi Yesu Vanthaar", artist: "Berchmans", album: "Visuvaasa Geethangal", lang: "Tamil", url: "/tamil-songs/berchmans/visuvaasa-geethangal/Ennai-Thaedi-Yesu-Vanthaar.html" },
-            { name: "En Deivam Yesu", artist: "Berchmans", album: "Visuvaasa Geethangal", lang: "Tamil", url: "/tamil-songs/berchmans/visuvaasa-geethangal/En-Deivam-Yesu.html" },
-            { name: "Devanae En Deva", artist: "Berchmans", album: "Visuvaasa Geethangal", lang: "Tamil", url: "/tamil-songs/berchmans/visuvaasa-geethangal/Devanae-En-Thaevaa.html" },
-            { name: "Aa Alleluiah Sarva Vallavar", artist: "Paul Thangiah", album: "Uyirullavarai", lang: "Tamil", url: "/tamil-songs/paul-thangiah/Aa-Alleluiah-Sarva-Vallavar.html" },
-            { name: "En Uyirulla Varai", artist: "Paul Thangiah", album: "Buyirullavarai", lang: "Tamil", url: "/tamil-songs/paul-thangiah/En-Uyirulla-Varai.html" },
-            { name: "Ethai Ilanthaalum Ithai", artist: "Thomas", album: "Yaesuvai Paaduvom", lang: "Tamil", url: "/tamil-songs/general/Ethai-Ilanthaalum-Ithai.html" },
-            { name: "Krupa Kaalamu Daati", artist: "Unknown", album: "Zion Gospel Songs", lang: "Telugu", url: "/telugu-songs/Krupa-Kaalamu-Daati.html" },
-            { name: "Anbin Deivam Yesu", artist: "Berchmans", album: "Visuvaasa Geethangal", lang: "Tamil", url: "/tamil-songs/berchmans/visuvaasa-geethangal/Anbin-Deivam-Yesu.html" },
-            { name: "Desamae Bayapadaathae", artist: "Berchmans", album: "Visuvaasa Geethangal", lang: "Tamil", url: "/tamil-songs/berchmans/visuvaasa-geethangal/Desamae-Bayapadaathae.html" },
-            { name: "Appa Veetil Eppothum", artist: "Berchmans", album: "Visuvaasa Geethangal", lang: "Tamil", url: "/tamil-songs/berchmans/visuvaasa-geethangal/Appa-Veetil-Eppothum.html" },
-            { name: "Appa Naan Ummai Paarkindraen", artist: "Berchmans", album: "Visuvaasa Geethangal", lang: "Tamil", url: "/tamil-songs/berchmans/visuvaasa-geethangal/Appa-Naan-Ummai-Paarkindraen.html" },
-            { name: "Aandavar Enakkai", artist: "Berchmans", album: "Visuvaasa Geethangal", lang: "Tamil", url: "/tamil-songs/berchmans/visuvaasa-geethangal/Aandavar-Enakkai-Yaavaiyum.html" },
-            { name: "Visuvaasathinaal Neethimaan", artist: "Berchmans", album: "Visuvaasa Geethangal", lang: "Tamil", url: "/tamil-songs/berchmans/visuvaasa-geethangal/Visuvaasathinaal-Neethiman.html" },
-            { name: "Ennai Undaakkiya En", artist: "Berchmans", album: "Visuvaasa Geethangal", lang: "Tamil", url: "/tamil-songs/berchmans/visuvaasa-geethangal/Ennai-Undaakkiya-En-Thaevaathi.html" },
-            { name: "Uyirodu Ezhunthavarae", artist: "Paul Thangiah", album: "Pugal Esuvukae", lang: "Tamil", url: "/tamil-songs/paul-thangiah/Uyirodu-Ezhunthavarae-Ummai.html" },
-            { name: "Jeevikindravarae", artist: "Sijanth", album: "Single", lang: "Tamil", url: "/tamil-songs/Sijanth/Jeevikindravarae.html" },
-            { name: "Jeba Sinthai Enil Thaarum", artist: "Traditional", album: "Hymns", lang: "Tamil", url: "/tamil-songs/general/Jeba-Sinthai-Enil-Thaarum.html" },
-            { name: "Yesuve Neere Enthan", artist: "Paul Thangiah", album: "Single", lang: "Tamil", url: "/tamil-songs/paul-thangiah/Yesuve-Neere-Enthan.html" },
-            { name: "Vaethanai En Valvil", artist: "Paul Thangiah", album: "Single", lang: "Tamil", url: "/tamil-songs/paul-thangiah/Vaethanai-En-Valvil.html" },
-            { name: "Yaega Sinthaiyae", artist: "Aaron Samuel", album: "Single", lang: "Tamil", url: "/tamil-songs/general/Yega-Sinthaye-Yega-Snegame.html" },
-            { name: "Vazhvin Aadharamae", artist: "Alwin Thomas", album: "Nandri", lang: "Tamil", url: "/tamil-songs/general/Vazhvin-Aadharamae.html" },
-            { name: "Nannalli Vasisuveya", artist: "Jacob Bhushan", album: "Single", lang: "Telugu", url: "/telugu-songs/Nannalli-Vasisuveya.html" },
-            { name: "Prabhu Na Papamulanu", artist: "Gowtam Israel", album: "Single", lang: "Telugu", url: "/telugu-songs/Prabhu-Na-Papamulanu.html" }
-        ];
+<script src="/songs.js?v=1"></script>
+<script>
+const LANGUAGE = "Tamil";
+// Add the full address of each language site to show a language switcher under the title. Leave "" to hide.
+const OTHER_LANGUAGES = {"Tamil": "", "Telugu": "https://telugu.jgeneration.org/", "Kannada": "https://kannada.jgeneration.org/", "Malayalam": "https://malayalam.jgeneration.org/", "Hindi": "https://hindi.jgeneration.org/", "English": "https://english.jgeneration.org/"};
+const PER_PAGE = 50, NEW_DAYS = 45;
 
-        let currentFilter = 'all';
-        let currentPage = 1;
-        const songsPerPage = 100;
-        let lastSearchVal = "";
-        let currentModalMode = ''; 
-        let currentModalData = {}; 
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
-        function setFilter(lang) {
-            currentFilter = lang;
-            currentPage = 1; 
-            document.querySelectorAll('.filter-btn').forEach(btn => {
-                btn.classList.toggle('active', btn.getAttribute('data-lang') === lang);
-            });
-            renderSongs();
-        }
+// Spelling-tolerant matching for transliterated words (Aaradhane = Aradhane, Sthothiram = Stotiram)
+function norm(s) {
+  return String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+    .replace(/[^\p{L}\p{N}\s]/gu, ' ')
+    .replace(/(dh|th|bh|kh|gh)/g, m => m[0]).replace(/w/g, 'v')
+    .replace(/(.)\1+/g, '$1').replace(/\s+/g, ' ').trim();
+}
+songData.forEach((s, i) => { s._i = i; s._k = norm([s.name, s.artist, s.album, s.keys].join(' ')); });
 
-        function getLangBadgeClass(lang) {
-            switch(lang) {
-                case 'Tamil': return 'bg-pink-100 text-pink-700 border border-pink-200';
-                case 'Telugu': return 'bg-cyan-100 text-cyan-700 border border-cyan-200';
-                case 'Hindi': return 'bg-amber-100 text-amber-700 border border-amber-200';
-                case 'English': return 'bg-emerald-100 text-emerald-700 border border-emerald-200';
-                case 'Malayalam': return 'bg-purple-100 text-purple-700 border border-purple-200';
-                case 'Kannada': return 'bg-indigo-100 text-indigo-700 border border-indigo-200';
-                default: return 'bg-slate-100 text-slate-600 border border-slate-200';
-            }
-        }
+const state = { q: '', artist: '', album: '', sort: 'newest', page: 1 };
+const today = Date.now();
+const isNew = s => s.added && (today - new Date(s.added).getTime()) / 864e5 <= NEW_DAYS;
 
-        function openModal(mode) {
-            currentModalMode = mode;
-            const modal = document.getElementById('browseModal');
-            const title = document.getElementById('modalTitle');
-            const searchInput = document.getElementById('modalSearchInput');
-            searchInput.value = '';
-            
-            currentModalData = {};
-            songData.forEach(song => {
-                const key = mode === 'album' ? song.album : song.artist;
-                if(key) currentModalData[key] = (currentModalData[key] || 0) + 1;
-            });
+function filtered() {
+  const terms = norm(state.q).split(' ').filter(Boolean);
+  let r = songData.filter(s =>
+    (!state.artist || s.artist === state.artist) &&
+    (!state.album || s.album === state.album) &&
+    terms.every(t => s._k.includes(t)));
+  const L = (a, b) => String(a).localeCompare(String(b));
+  const sorts = {
+    newest: (a, b) => L(b.added || '', a.added || '') || a._i - b._i,
+    az: (a, b) => L(a.name, b.name), za: (a, b) => L(b.name, a.name),
+    artist: (a, b) => L(a.artist, b.artist) || L(a.name, b.name),
+    album: (a, b) => L(a.album, b.album) || L(a.name, b.name)
+  };
+  return r.sort(sorts[state.sort]);
+}
 
-            title.innerText = mode === 'album' ? 'Browse by Album' : 'Browse by Artist';
-            filterModalItems();
-            modal.classList.remove('hidden');
-            setTimeout(() => modal.firstElementChild.classList.remove('scale-95'), 10);
-            setTimeout(() => searchInput.focus(), 100);
-        }
+function syncURL() {
+  const p = new URLSearchParams();
+  if (state.q) p.set('search', state.q);
+  if (state.artist) p.set('artist', state.artist);
+  if (state.album) p.set('album', state.album);
+  if (state.sort !== 'newest') p.set('sort', state.sort);
+  const qs = p.toString();
+  history.replaceState(null, '', location.pathname + (qs ? '?' + qs : ''));
+}
 
-        function filterModalItems() {
-            const query = document.getElementById('modalSearchInput').value.toLowerCase();
-            const content = document.getElementById('modalContent');
-            const sortedKeys = Object.keys(currentModalData).sort();
-            const filteredKeys = sortedKeys.filter(key => key.toLowerCase().includes(query));
+function render() {
+  const rows = filtered();
+  const total = rows.length, pages = Math.max(1, Math.ceil(total / PER_PAGE));
+  state.page = Math.min(Math.max(1, state.page), pages);
+  const start = (state.page - 1) * PER_PAGE;
 
-            if(filteredKeys.length === 0) {
-                content.innerHTML = `<div class="col-span-full text-center py-6 text-sm text-slate-400 font-medium">No matches found...</div>`;
-                return;
-            }
+  $('list').innerHTML = rows.slice(start, start + PER_PAGE).map(s => `
+    <li class="song">
+      <div class="song-main">
+        <a class="song-title" href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.name)}</a>${isNew(s) ? '<span class="new">NEW</span>' : ''}
+        <div class="meta">
+          <button class="ml a" type="button" data-artist="${esc(s.artist)}">${esc(s.artist)}</button><span>&bull;</span>
+          <button class="ml b" type="button" data-album="${esc(s.album)}">${esc(s.album)}</button>
+        </div>
+      </div>
+      <a class="notes" href="${esc(s.url)}" target="_blank" rel="noopener" aria-label="Open notes for ${esc(s.name)}">Notes &rarr;</a>
+    </li>`).join('');
 
-            content.innerHTML = filteredKeys.map(key => {
-                const count = currentModalData[key];
-                return `
-                    <button onclick="applyMetaSearch('${key.replace(/'/g, "\\'")}')" class="flex items-center justify-between p-4 bg-white hover:bg-blue-50 border border-slate-200 hover:border-blue-300 rounded-xl text-left transition-all group">
-                        <div>
-                            <div class="font-bold text-slate-800 group-hover:text-blue-700 transition-colors">${key}</div>
-                            <div class="text-xs text-slate-400 mt-0.5">${count} ${count === 1 ? 'song' : 'songs'}</div>
-                        </div>
-                        <svg class="w-4 h-4 text-slate-400 group-hover:text-blue-500 transform group-hover:translate-x-1 transition-all" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
-                    </button>
-                `;
-            }).join('');
-        }
+  const none = total === 0;
+  $('list').hidden = none; $('empty').hidden = !none;
+  if (none && songData.length === 0) {
+    $('emptyTitle').textContent = 'Songs coming soon';
+    $('emptyText').textContent = 'No ' + LANGUAGE + ' songs have been added yet.';
+  } else {
+    $('emptyTitle').textContent = 'No matching songs found';
+    $('emptyText').textContent = 'Try a different spelling or clear the filters.';
+  }
+  $('count').textContent = total + (total === 1 ? ' song' : ' songs');
+  $('clearBtn').hidden = !state.q;
 
-        function closeModal() {
-            const modal = document.getElementById('browseModal');
-            modal.firstElementChild.classList.add('scale-95');
-            setTimeout(() => modal.classList.add('hidden'), 150);
-        }
+  $('chips').innerHTML = ['artist', 'album'].filter(k => state[k]).map(k =>
+    `<button class="chip" type="button" data-clear="${k}">${k === 'artist' ? 'Artist' : 'Album'}: ${esc(state[k])} <b>&times;</b></button>`).join('');
 
-        function applyMetaSearch(value) {
-            closeModal();
-            setFilter('all');
-            const searchInput = document.getElementById('songSearch');
-            searchInput.value = value;
-            renderSongs();
-            searchInput.focus();
-        }
+  renderPager(total, pages, start);
+  syncURL();
+}
 
-        document.getElementById('browseModal').addEventListener('click', function(e) {
-            if(e.target === this) closeModal();
-        });
+function renderPager(total, pages, start) {
+  const el = $('pager');
+  if (total === 0) { el.innerHTML = ''; return; }
+  if (pages <= 1) { el.innerHTML = `<div>Showing all ${total} ${total === 1 ? 'song' : 'songs'}</div>`; return; }
+  let b = `<button data-page="${state.page - 1}" ${state.page === 1 ? 'disabled' : ''}>Previous</button>`;
+  for (let i = 1; i <= pages; i++) {
+    if (pages <= 6 || i === 1 || i === pages || Math.abs(i - state.page) <= 1)
+      b += `<button data-page="${i}" class="${i === state.page ? 'on' : ''}">${i}</button>`;
+    else if ((i === 2 && state.page > 3) || (i === pages - 1 && state.page < pages - 2)) b += '<span>…</span>';
+  }
+  b += `<button data-page="${state.page + 1}" ${state.page === pages ? 'disabled' : ''}>Next</button>`;
+  el.innerHTML = `<div>Showing ${start + 1}–${Math.min(start + PER_PAGE, total)} of ${total}</div><div class="pages">${b}</div>`;
+}
 
-        function changePage(page) {
-            currentPage = page;
-            renderSongs();
-            document.querySelector('.local-notes-wrapper').scrollIntoView({ behavior: 'smooth' });
-        }
+// ---- events ----
+let timer;
+$('songSearch').addEventListener('input', e => {
+  clearTimeout(timer);
+  timer = setTimeout(() => { state.q = e.target.value.trim(); state.page = 1; render(); }, 150);
+  $('clearBtn').hidden = !e.target.value;
+});
+$('clearBtn').onclick = () => { $('songSearch').value = ''; state.q = ''; state.page = 1; render(); $('songSearch').focus(); };
+$('sortSel').onchange = e => { state.sort = e.target.value; state.page = 1; render(); };
+$('list').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.artist !== undefined) state.artist = b.dataset.artist;
+  if (b.dataset.album !== undefined) state.album = b.dataset.album;
+  state.page = 1; render(); $('top-anchor').scrollIntoView({ behavior: 'smooth' });
+});
+$('chips').addEventListener('click', e => {
+  const b = e.target.closest('[data-clear]'); if (!b) return;
+  state[b.dataset.clear] = ''; state.page = 1; render();
+});
+$('pager').addEventListener('click', e => {
+  const b = e.target.closest('[data-page]'); if (!b || b.disabled) return;
+  state.page = +b.dataset.page; render(); $('top-anchor').scrollIntoView({ behavior: 'smooth' });
+});
 
-        function renderPaginationControls(totalCount, totalPages) {
-            const paginationContainer = document.getElementById('pagination-container');
-            if (!paginationContainer) return;
+// ---- browse modal ----
+let mode = '', lastFocus = null, counts = {};
+function openModal(m) {
+  mode = m; lastFocus = document.activeElement; counts = {};
+  songData.forEach(s => { const k = s[m]; if (k) counts[k] = (counts[k] || 0) + 1; });
+  $('modalTitle').textContent = m === 'album' ? 'Browse by Album' : 'Browse by Artist';
+  $('modalSearch').value = ''; fillModal();
+  $('modal').hidden = false; $('modalSearch').focus();
+}
+function fillModal() {
+  const q = norm($('modalSearch').value);
+  const keys = Object.keys(counts).sort((a, b) => a.localeCompare(b)).filter(k => norm(k).includes(q));
+  $('modalGrid').innerHTML = keys.length ? keys.map(k => `
+    <button class="item" type="button" data-val="${esc(k)}"><span><b>${esc(k)}</b><small>${counts[k]} ${counts[k] === 1 ? 'song' : 'songs'}</small></span><span aria-hidden="true">&rsaquo;</span></button>`).join('')
+    : '<div style="grid-column:1/-1;text-align:center;color:#94a3b8;padding:20px">No matches found...</div>';
+}
+function closeModal() { $('modal').hidden = true; if (lastFocus) lastFocus.focus(); }
+document.querySelectorAll('[data-browse]').forEach(b => b.onclick = () => openModal(b.dataset.browse));
+$('modalSearch').addEventListener('input', fillModal);
+$('modalClose').onclick = closeModal;
+$('modal').addEventListener('click', e => { if (e.target === $('modal')) closeModal(); });
+$('modalGrid').addEventListener('click', e => {
+  const b = e.target.closest('[data-val]'); if (!b) return;
+  state[mode] = b.dataset.val; state.page = 1; closeModal(); render();
+});
+document.addEventListener('keydown', e => {
+  if ($('modal').hidden) return;
+  if (e.key === 'Escape') return closeModal();
+  if (e.key === 'Tab') {
+    const f = [...$('modal').querySelectorAll('button,input')].filter(x => x.offsetParent);
+    if (!f.length) return;
+    const first = f[0], last = f[f.length - 1];
+    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+  }
+});
 
-            if (totalPages <= 1) {
-                paginationContainer.innerHTML = `<div class="text-xs font-semibold text-slate-500">Showing all ${totalCount} songs</div>`;
-                return;
-            }
+// ---- back to top ----
+addEventListener('scroll', () => { $('toTop').hidden = scrollY < 600; }, { passive: true });
+$('toTop').onclick = () => scrollTo({ top: 0, behavior: 'smooth' });
 
-            const startIdx = (currentPage - 1) * songsPerPage + 1;
-            const endIdx = Math.min(currentPage * songsPerPage, totalCount);
-            let buttonsHtml = '';
-            
-            buttonsHtml += `<button onclick="changePage(${currentPage - 1})" ${currentPage === 1 ? 'disabled' : ''} class="px-3 py-1.5 rounded-lg border border-slate-200 text-xs font-semibold text-slate-600 hover:bg-slate-100 disabled:opacity-50 disabled:pointer-events-none transition-colors">Previous</button>`;
+// ---- init ----
+(function init() {
+  const p = new URLSearchParams(location.search);
+  state.q = p.get('search') || ''; state.artist = p.get('artist') || ''; state.album = p.get('album') || '';
+  if (['newest','az','za','artist','album'].includes(p.get('sort'))) state.sort = p.get('sort');
+  $('songSearch').value = state.q; $('sortSel').value = state.sort;
 
-            for (let i = 1; i <= totalPages; i++) {
-                if (totalPages <= 6 || i === 1 || i === totalPages || (i >= currentPage - 1 && i <= currentPage + 1)) {
-                    buttonsHtml += `<button onclick="changePage(${i})" class="w-8 h-8 rounded-lg text-xs font-bold transition-all ${currentPage === i ? 'bg-blue-600 text-white shadow-md' : 'text-slate-600 hover:bg-slate-100'}">${i}</button>`;
-                } else if (i === 2 && currentPage > 3) {
-                    buttonsHtml += `<span class="text-slate-400 text-xs px-1">...</span>`;
-                } else if (i === totalPages - 1 && currentPage < totalPages - 2) {
-                    buttonsHtml += `<span class="text-slate-400 text-xs px-1">...</span>`;
-                }
-            }
+  $('subtitle').textContent = songData.length
+    ? songData.length + ' ' + LANGUAGE + ' songs with simple keyboard notes and chords. Search by song, artist or album.'
+    : 'Simple keyboard notes and chords for ' + LANGUAGE + ' songs.';
 
-            buttonsHtml += `<button onclick="changePage(${currentPage + 1})" ${currentPage === totalPages ? 'disabled' : ''} class="px-3 py-1.5 rounded-lg border border-slate-200 text-xs font-semibold text-slate-600 hover:bg-slate-100 disabled:opacity-50 disabled:pointer-events-none transition-colors">Next</button>`;
+  const others = Object.entries(OTHER_LANGUAGES).filter(([l, u]) => u && l !== LANGUAGE);
+  if (others.length) {
+    $('langs').innerHTML = `<span>${esc(LANGUAGE)}</span>` + others.map(([l, u]) => `<a href="${esc(u)}">${esc(l)}</a>`).join('');
+  }
 
-            paginationContainer.innerHTML = `
-                <div class="text-xs font-semibold text-slate-500">Showing <span class="text-slate-800">${startIdx}</span> to <span class="text-slate-800">${endIdx}</span> of <span class="text-slate-800">${totalCount}</span> songs</div>
-                <div class="flex items-center gap-1">${buttonsHtml}</div>
-            `;
-        }
+  // SEO: canonical + ItemList structured data
+  const link = document.createElement('link');
+  link.rel = 'canonical'; link.href = location.origin + location.pathname.replace(/index\.html$/, '');
+  document.head.appendChild(link);
+  if (songData.length) {
+    const ld = document.createElement('script');
+    ld.type = 'application/ld+json';
+    ld.textContent = JSON.stringify({
+      '@context': 'https://schema.org', '@type': 'ItemList', name: LANGUAGE + ' Keyboard Notes Library',
+      itemListElement: songData.slice(0, 200).map((s, i) => ({ '@type': 'ListItem', position: i + 1, name: s.name, url: location.origin + s.url }))
+    });
+    document.head.appendChild(ld);
+  }
+  render();
 
-        function renderSongs() {
-            const listBody = document.getElementById('local-songs-body');
-            if (!listBody) return;
-            listBody.innerHTML = '';
-            
-            const searchVal = document.getElementById('songSearch').value.toLowerCase();
-            const emptyState = document.getElementById('empty-state');
-            const tableContainer = document.getElementById('local-table-card');
-
-            if (searchVal !== lastSearchVal) {
-                currentPage = 1;
-                lastSearchVal = searchVal;
-            }
-
-            const filtered = songData.filter(song => {
-                const matchesLang = currentFilter === 'all' || song.lang === currentFilter;
-                const matchesSearch = song.name.toLowerCase().includes(searchVal) || 
-                                     song.artist.toLowerCase().includes(searchVal) ||
-                                     song.album.toLowerCase().includes(searchVal);
-                return matchesLang && matchesSearch;
-            });
-
-            if (filtered.length > 0) {
-                const totalPages = Math.ceil(filtered.length / songsPerPage);
-                if (currentPage > totalPages) currentPage = totalPages;
-                if (currentPage < 1) currentPage = 1;
-
-                const startIndex = (currentPage - 1) * songsPerPage;
-                const endIndex = startIndex + songsPerPage;
-                const paginatedSongs = filtered.slice(startIndex, endIndex);
-
-                listBody.innerHTML = paginatedSongs.map(song => `
-                    <tr class="song-row border-b border-slate-100 group">
-                        <td class="px-6 py-4">
-                            <div class="font-bold text-indigo-900 hover:text-indigo-700 transition-colors text-base">${song.name}</div>
-                            <div class="sm:hidden text-xs italic mt-1">
-                                <span class="text-emerald-600 font-semibold">${song.artist}</span> <span class="text-slate-300 mx-1">•</span> <span class="text-purple-600 font-medium">${song.album}</span>
-                            </div>
-                        </td>
-                        <td class="px-6 py-4 hidden sm:table-cell">
-                            <div class="text-sm font-bold text-emerald-600">${song.artist}</div>
-                            <div class="text-xs font-semibold text-purple-500 mt-0.5">${song.album}</div>
-                        </td>
-                        <td class="px-6 py-4">
-                            <span class="${getLangBadgeClass(song.lang)} text-[10px] font-bold px-2 py-0.5 rounded-md uppercase tracking-wide">${song.lang}</span>
-                        </td>
-                        <td class="px-6 py-4 text-right">
-                            <button 
-                                data-url="${song.url}" 
-                                onclick="window.open(this.getAttribute('data-url'), '_blank')" 
-                                class="inline-flex items-center text-blue-600 hover:text-blue-800 font-bold text-sm bg-transparent border-none cursor-pointer p-0 outline-none focus:outline-none"
-                            >
-                                Notes <svg class="w-4 h-4 ml-1 transform group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"></path></svg>
-                            </button>
-                        </td>
-                    </tr>
-                `).join('');
-
-                renderPaginationControls(filtered.length, totalPages);
-                tableContainer.classList.remove('hidden');
-                emptyState.classList.add('hidden');
-            } else {
-                tableContainer.classList.add('hidden');
-                emptyState.classList.remove('hidden');
-            }
-        }
-
-    // Final cleanly targeted init block
-        window.addEventListener('DOMContentLoaded', () => {
-            const urlParams = new URLSearchParams(window.location.search);
-            const searchQuery = urlParams.get('search');
-            if (searchQuery) {
-                const searchInput = document.getElementById('songSearch');
-                if (searchInput) {
-                    searchInput.value = decodeURIComponent(searchQuery);
-                }
-            }
-            renderSongs();
-        });
-    </script>
-    <script>
-    fetch("/header.html")
-        .then(res => res.text())
-        .then(data => {
-            const container = document.getElementById("global-header");
-            container.innerHTML = data;
-
-            // Scripts inserted via innerHTML do NOT execute automatically.
-            // Manually re-create each <script> tag so header.html's search
-            // logic (handleHeaderSearch, etc.) actually runs.
-            container.querySelectorAll("script").forEach(oldScript => {
-                const newScript = document.createElement("script");
-                if (oldScript.src) {
-                    newScript.src = oldScript.src;
-                } else {
-                    newScript.textContent = oldScript.textContent;
-                }
-                document.body.appendChild(newScript);
-            });
-        });
+  fetch('/footer.html').then(r => r.text()).then(d => $('footer').innerHTML = d).catch(() => {});
+  fetch('/header.html').then(r => r.text()).then(d => {
+    const c = $('global-header'); c.innerHTML = d;
+    // scripts inserted via innerHTML don't run; recreate them so header search works
+    c.querySelectorAll('script').forEach(o => {
+      const n = document.createElement('script');
+      if (o.src) n.src = o.src; else n.textContent = o.textContent;
+      document.body.appendChild(n);
+    });
+  }).catch(() => {});
+})();
 </script>
 </body>
 </html>
