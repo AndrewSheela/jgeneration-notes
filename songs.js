@@ -3,6 +3,8 @@
 //                   keys: "extra spellings" -> helps search find the song
 // After editing, change ?v=1 to ?v=2 in index.html so browsers load the new file.
 const songData = [
+  { name: "Ullam Magizhudhe", artist: "Praiseline Stephen", album: "Christmas", url: "/tamil-songs/christmas/ullam-magizhudhe.html" },
+  { name: "Senaigalin Karththar", artist: "Idanelson", album: "Single", url: "/tamil-songs/idanelson/senaigalin-karththar.html" },
   { name: "Pethlahemil Piarantharae", artist: "Idanelson", album: "Christmas", url: "/tamil-songs/general/pethlahemil-piarantharae.html" },
   { name: "Aayiram Jenmangal", artist: "Ravi Bharath", album: "Aayathamaa Vol 6", url: "/tamil-songs/ravi-bharath/aayathamaa-vol-6/aayiram-jenmangal.html" },
   { name: "Andraadam Andraadam", artist: "Ravi Bharath", album: "Aayathamaa Vol 6", url: "/tamil-songs/ravi-bharath/aayathamaa-vol-6/andraadam-andraadam.html" },
