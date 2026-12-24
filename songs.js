@@ -3,6 +3,16 @@
 //                   keys: "extra spellings" -> helps search find the song
 // After editing, change ?v=1 to ?v=2 in index.html so browsers load the new file.
 const songData = [
+  { name: "En Yesu Raaja", artist: "Berchmans", album: "JJ Vol 5", url: "/tamil-songs/berchmans/jj-vol-5/en-yesu-raaja.html" },
+  { name: "Ennai Aatkonda Yesu", artist: "Berchmans", album: "JJ Vol 5", url: "/tamil-songs/berchmans/jj-vol-5/ennai-aatkonda-yesu.html" },
+  { name: "Kuthukalam Kondaatamae", artist: "Berchmans", album: "JJ Vol 5", url: "/tamil-songs/berchmans/jj-vol-5/kuthukalam-kondaatamae.html" },
+  { name: "Magimaiyin Nambikkaiyae", artist: "Berchmans", album: "JJ Vol 5", url: "/tamil-songs/berchmans/jj-vol-5/magimaiyin-nambikkaiyae.html" },
+  { name: "Um Naamam Paadanumae", artist: "Berchmans", album: "JJ Vol 5", url: "/tamil-songs/berchmans/jj-vol-5/um-naamam-paadanumae.html" },
+  { name: "Umakkaga Thaanae Ayya", artist: "Berchmans", album: "JJ Vol 5", url: "/tamil-songs/berchmans/jj-vol-5/umakkaga-thaanae-ayya.html" },
+  { name: "Vaalthugirom Vanangugirom", artist: "Berchmans", album: "JJ Vol 5", url: "/tamil-songs/berchmans/jj-vol-5/vaalthugirom-vanangugirom.html" },
+  { name: "Vatratha Neerutru", artist: "Berchmans", album: "JJ Vol 5", url: "/tamil-songs/berchmans/jj-vol-5/vatratha-neerutru.html" },
+  { name: "Viduthalai Naayagan", artist: "Berchmans", album: "JJ Vol 5", url: "/tamil-songs/berchmans/jj-vol-5/viduthalai-naayagan.html" },
+  { name: "Yesuvae En Deivamae", artist: "Berchmans", album: "JJ Vol 5", url: "/tamil-songs/berchmans/jj-vol-5/yesuvae-en-deivamae.html" },
   { name: "Ullam Magizhudhe", artist: "Praiseline Stephen", album: "Christmas", url: "/tamil-songs/christmas/ullam-magizhudhe.html" },
   { name: "Senaigalin Karththar", artist: "Idanelson", album: "Single", url: "/tamil-songs/idanelson/senaigalin-karththar.html" },
   { name: "Pethlahemil Piarantharae", artist: "Idanelson", album: "Christmas", url: "/tamil-songs/general/pethlahemil-piarantharae.html" },
